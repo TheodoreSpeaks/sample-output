@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="shortcut icon" type="image/ico" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CityStamps - Explore Seattle's Hidden History</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/basecoat-css@0.3.2/dist/basecoat.cdn.min.css"
+    />
+    <script
+      src="https://cdn.jsdelivr.net/npm/basecoat-css@0.3.2/dist/js/all.min.js"
+      defer
+    ></script>
+    <style>
+      /* Risograph-inspired aesthetic */
+      :root {
+        --riso-red: #ff4850;
+        --riso-blue: #0078bf;
+        --riso-yellow: #ffaa00;
+        --riso-green: #00aa93;
+        --riso-purple: #765ba7;
+        --paper: #f5f1e8;
+        --ink: #2d2d2d;
+      }
+
+      body {
+        background: var(--paper);
+        color: var(--ink);
+      }
+
+      .riso-texture {
+        position: relative;
+      }
+
+      .riso-texture::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+        pointer-events: none;
+      }
+
+      .stamp-card {
+        border: 3px solid var(--ink);
+        transform: rotate(-1deg);
+        transition: transform 0.2s;
+      }
+
+      .stamp-card:hover {
+        transform: rotate(0deg) scale(1.02);
+      }
+
+      .riso-button {
+        background: var(--riso-red);
+        color: white;
+        border: none;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        box-shadow: 4px 4px 0 var(--ink);
+        transition: all 0.2s;
+      }
+
+      .riso-button:hover {
+        transform: translate(2px, 2px);
+        box-shadow: 2px 2px 0 var(--ink);
+      }
+
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none !important;
+        }
+        .hero-title {
+          font-size: 3rem !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav
+      style="
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.75rem 1.5rem;
+      "
+    >
+      <div style="display: flex; align-items: center; gap: 2rem">
+        <a
+          href="/"
+          style="
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 1.25rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+          "
+        >
+          📍 CityStamps
+        </a>
+        <div class="nav-links" style="display: flex; gap: 1.5rem">
+          <a
+            href="#how-it-works"
+            style="
+              text-decoration: none;
+              color: var(--ink);
+              font-size: 0.875rem;
+              font-weight: 600;
+              text-transform: uppercase;
+              letter-spacing: 0.05em;
+            "
+            >How It Works</a
+          >
+          <a
+            href="#locations"
+            style="
+              text-decoration: none;
+              color: var(--ink);
+              font-size: 0.875rem;
+              font-weight: 600;
+              text-transform: uppercase;
+              letter-spacing: 0.05em;
+            "
+            >Locations</a
+          >
+        </div>
+      </div>
+      <a href="/login/" class="btn btn-sm riso-button" style="padding: 0.5rem 1.5rem;">Start Exploring</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="riso-texture" style="text-align: center; padding: 8rem 1.5rem 6rem; position: relative;">
+      <div style="display: inline-block; padding: 1rem 2rem; background: var(--riso-yellow); transform: rotate(-2deg); margin-bottom: 2rem;">
+        <span style="font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.875rem;">Discover Hidden Seattle</span>
+      </div>
+      <h1
+        class="hero-title"
+        style="
+          font-size: 5rem;
+          font-weight: 900;
+          margin: 0 0 1.5rem 0;
+          letter-spacing: -0.025em;
+          text-transform: uppercase;
+          color: var(--ink);
+        "
+      >
+        Collect<br>History
+      </h1>
+      <div
+        style="
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 1.5rem;
+          flex-wrap: wrap;
+          margin-top: 3rem;
+        "
+      >
+        <p style="font-size: 1.5rem; color: var(--ink); margin: 0; max-width: 600px; line-height: 1.6;">
+          Explore Seattle's forgotten places. Visit locations, snap photos, and build your stamp book of the city's fascinating past.
+        </p>
+      </div>
+      <button
+        class="btn riso-button"
+        onclick="window.location.href='/login/'"
+        style="margin-top: 2rem; padding: 1rem 2.5rem; font-size: 1.125rem;"
+      >
+        Start Your Journey →
+      </button>
+    </section>
+
+    <!-- Content Section -->
+    <section id="how-it-works" style="text-align: center; padding: 6rem 1.5rem 3rem; background: var(--riso-blue); color: white; position: relative;" class="riso-texture">
+      <h2
+        style="
+          font-size: 3rem;
+          font-weight: 800;
+          margin: 0 auto 1.5rem;
+          letter-spacing: -0.025em;
+          max-width: 900px;
+          text-transform: uppercase;
+        "
+      >
+        How It Works
+      </h2>
+      <p
+        style="
+          font-size: 1.5rem;
+          color: white;
+          margin: 0 auto;
+          max-width: 600px;
+          opacity: 0.95;
+        "
+      >
+        Every location has a story. Find it, photograph it, collect it.
+      </p>
+    </section>
+
+    <!-- Simple Feature Grid -->
+    <section style="padding: 6rem 1.5rem; max-width: 1200px; margin: 0 auto">
+      <div
+        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem"
+      >
+        <div class="stamp-card" style="padding: 2.5rem; background: white;">
+          <div style="font-size: 3rem; margin-bottom: 1rem;">🗺️</div>
+          <h3
+            style="margin: 0 0 1rem 0; font-size: 1.5rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;"
+          >
+            Explore
+          </h3>
+          <p
+            style="
+              margin: 0;
+              color: var(--ink);
+              font-size: 1rem;
+              line-height: 1.6;
+            "
+          >
+            Navigate through Seattle using our interactive map. Each pin marks a location with fascinating historical significance.
+          </p>
+        </div>
+
+        <div class="stamp-card" style="padding: 2.5rem; background: white; transform: rotate(1deg);">
+          <div style="font-size: 3rem; margin-bottom: 1rem;">📸</div>
+          <h3
+            style="margin: 0 0 1rem 0; font-size: 1.5rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;"
+          >
+            Photograph
+          </h3>
+          <p
+            style="
+              margin: 0;
+              color: var(--ink);
+              font-size: 1rem;
+              line-height: 1.6;
+            "
+          >
+            Visit each location in person and capture a photo to verify your visit. Each photo becomes part of your collection.
+          </p>
+        </div>
+
+        <div class="stamp-card" style="padding: 2.5rem; background: white; transform: rotate(-0.5deg);">
+          <div style="font-size: 3rem; margin-bottom: 1rem;">📖</div>
+          <h3
+            style="margin: 0 0 1rem 0; font-size: 1.5rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;"
+          >
+            Learn
+          </h3>
+          <p
+            style="
+              margin: 0;
+              color: var(--ink);
+              font-size: 1rem;
+              line-height: 1.6;
+            "
+          >
+            Read curated articles about each spot featuring Library of Congress materials and historical research.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Locations Preview Section -->
+    <section id="locations" style="padding: 6rem 1.5rem; background: var(--riso-green); position: relative;" class="riso-texture">
+      <div style="max-width: 1200px; margin: 0 auto; text-align: center">
+        <h2
+          style="
+            font-size: 3rem;
+            font-weight: 800;
+            margin: 0 auto 2rem;
+            letter-spacing: -0.025em;
+            text-transform: uppercase;
+            color: white;
+          "
+        >
+          Featured Locations
+        </h2>
+        <p
+          style="
+            font-size: 1.25rem;
+            color: white;
+            margin: 0 auto 3rem;
+            max-width: 800px;
+            line-height: 1.6;
+            opacity: 0.95;
+          "
+        >
+          From peculiar architecture to forgotten landmarks, each location offers a unique window into Seattle's layered history.
+        </p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 4rem">
+          <div class="stamp-card" style="background: white; padding: 2rem; text-align: left;">
+            <div style="width: 100%; height: 150px; background: var(--riso-red); margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; font-size: 3rem;">
+              🏨
+            </div>
+            <h3 style="font-size: 1.25rem; font-weight: 800; margin: 0 0 0.5rem 0; text-transform: uppercase; letter-spacing: 0.05em;">The Flatiron</h3>
+            <p style="color: var(--ink); margin: 0; font-size: 0.875rem;">A triangular building that once housed a hotel, now a parking garage with a distinctive shape.</p>
+          </div>
+
+          <div class="stamp-card" style="background: white; padding: 2rem; text-align: left; transform: rotate(0.5deg);">
+            <div style="width: 100%; height: 150px; background: var(--riso-purple); margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; font-size: 3rem;">
+              🏛️
+            </div>
+            <h3 style="font-size: 1.25rem; font-weight: 800; margin: 0 0 0.5rem 0; text-transform: uppercase; letter-spacing: 0.05em;">Pioneer Square</h3>
+            <p style="color: var(--ink); margin: 0; font-size: 0.875rem;">The heart of old Seattle, where the city was reborn after the Great Fire of 1889.</p>
+          </div>
+
+          <div class="stamp-card" style="background: white; padding: 2rem; text-align: left; transform: rotate(-0.5deg);">
+            <div style="width: 100%; height: 150px; background: var(--riso-yellow); margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; font-size: 3rem;">
+              🌉
+            </div>
+            <h3 style="font-size: 1.25rem; font-weight: 800; margin: 0 0 0.5rem 0; text-transform: uppercase; letter-spacing: 0.05em;">Fremont Troll</h3>
+            <p style="color: var(--ink); margin: 0; font-size: 0.875rem;">A massive concrete sculpture lurking beneath the Aurora Bridge since 1990.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section style="padding: 8rem 1.5rem; background: var(--paper);">
+      <div style="max-width: 800px; margin: 0 auto; text-align: center">
+        <div style="display: inline-block; padding: 1rem 2rem; background: var(--riso-red); transform: rotate(1deg); margin-bottom: 2rem;">
+          <span style="font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.875rem; color: white;">Start Your Collection</span>
+        </div>
+        <h2
+          style="
+            font-size: 3rem;
+            font-weight: 800;
+            margin: 0 auto 2rem;
+            letter-spacing: -0.025em;
+            text-transform: uppercase;
+            color: var(--ink);
+          "
+        >
+          Your Stamp Book<br>Awaits
+        </h2>
+        <p style="font-size: 1.25rem; color: var(--ink); margin: 0 auto 3rem; line-height: 1.6;">
+          Join fellow history enthusiasts exploring Seattle's hidden stories. Free to start, fascinating to complete.
+        </p>
+        <button
+          class="btn riso-button"
+          onclick="window.location.href='/login/'"
+          style="padding: 1.25rem 3rem; font-size: 1.25rem;"
+        >
+          Begin Exploring →
+        </button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="padding: 2rem 1.5rem; border-top: 3px solid var(--ink); background: var(--paper);">
+      <div
+        style="
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          max-width: 1200px;
+          margin: 0 auto;
+        "
+      >
+        <div style="display: flex; align-items: center; gap: 0.5rem">
+          <span style="font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; font-size: 1.125rem;">📍 CityStamps</span>
+        </div>
+        <p style="color: var(--ink); font-size: 0.875rem; margin: 0; font-weight: 600;">
+          © 2025 CityStamps. Explore responsibly.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
